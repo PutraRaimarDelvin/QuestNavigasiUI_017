@@ -5,6 +5,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -12,6 +13,9 @@ import androidx.compose.ui.unit.dp
 fun FormIsian(
     OnSubmitBtnClick: () -> Unit
 ) {
+    val biruMuda = Color(0xFF4FC3F7)
+    val abuButton = Color(0xFFB0BEC5)
+
     var nama by remember { mutableStateOf("") }
     var jenisKelamin by remember { mutableStateOf("") }
     var alamat by remember { mutableStateOf("") }
