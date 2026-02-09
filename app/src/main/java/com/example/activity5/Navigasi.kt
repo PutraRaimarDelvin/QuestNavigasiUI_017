@@ -15,6 +15,7 @@ fun TampilData(
     onBackBtnClick: () -> Unit
 ) {
     val dividerColor = Color(0xFFB3E5FC)
+    val abuButton = Color(0xFFB0BEC5)
 
     Scaffold(
         topBar = {
@@ -53,9 +54,12 @@ fun TampilData(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(20.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = abuButton
+                ),
                 onClick = onBackBtnClick
             ) {
-                Text("Back")
+                Text("Back", color = Color.Black)
             }
         }
     }
