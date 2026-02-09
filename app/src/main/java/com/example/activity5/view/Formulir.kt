@@ -61,6 +61,15 @@ fun FormIsian(
                 modifier = Modifier.width(250.dp),
                 label = { Text("Alamat") }
             )
+
+            Spacer(modifier = Modifier.height(30.dp))
+
+            Button(
+                modifier = Modifier.width(200.dp),
+                onClick = OnSubmitBtnClick
+            ) {
+                Text("Submit")
+            }
         }
     }
 }
