@@ -5,7 +5,9 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -33,18 +35,18 @@ fun TampilData(
 
             Column(
                 modifier = Modifier.padding(20.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
+                verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                Text("NAMA LENGKAP")
-                Text("Contoh Nama")
+                Text("NAMA LENGKAP", fontSize = 14.sp, color = Color.Gray)
+                Text("Contoh Nama", fontSize = 22.sp, fontWeight = FontWeight.SemiBold)
                 HorizontalDivider(color = dividerColor)
 
-                Text("JENIS KELAMIN")
-                Text("Laki-laki")
+                Text("JENIS KELAMIN", fontSize = 14.sp, color = Color.Gray)
+                Text("Laki-laki", fontSize = 22.sp, fontWeight = FontWeight.SemiBold)
                 HorizontalDivider(color = dividerColor)
 
-                Text("ALAMAT")
-                Text("Yogyakarta")
+                Text("ALAMAT", fontSize = 14.sp, color = Color.Gray)
+                Text("Yogyakarta", fontSize = 22.sp, fontWeight = FontWeight.SemiBold)
             }
 
             Button(
