@@ -14,6 +14,7 @@ fun FormIsian(
 ) {
     var nama by remember { mutableStateOf("") }
     var jenisKelamin by remember { mutableStateOf("") }
+    var alamat by remember { mutableStateOf("") }
 
     Scaffold { padding ->
         Column(
@@ -24,7 +25,6 @@ fun FormIsian(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
 
-            // INPUT NAMA
             OutlinedTextField(
                 value = nama,
                 onValueChange = { nama = it },
@@ -37,7 +37,6 @@ fun FormIsian(
 
             Spacer(modifier = Modifier.height(20.dp))
 
-            // RADIO BUTTON JENIS KELAMIN
             Row {
                 listOf("Laki-laki", "Perempuan").forEach { item ->
                     Row(
@@ -52,6 +51,16 @@ fun FormIsian(
                     }
                 }
             }
+
+            Spacer(modifier = Modifier.height(20.dp))
+
+            OutlinedTextField(
+                value = alamat,
+                onValueChange = { alamat = it },
+                singleLine = true,
+                modifier = Modifier.width(250.dp),
+                label = { Text("Alamat") }
+            )
         }
     }
 }
