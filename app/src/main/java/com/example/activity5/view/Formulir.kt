@@ -19,6 +19,8 @@ fun FormIsian(
                 onValueChange = { nama = it },
                 label = { Text("Nama Lengkap") }
             )
+            HorizontalDivider(thickness = 1.dp)
+
         }
     }
 }
