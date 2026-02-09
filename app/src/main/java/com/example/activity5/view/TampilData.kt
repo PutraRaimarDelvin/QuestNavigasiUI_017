@@ -5,7 +5,13 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.example.activity5.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -14,52 +20,76 @@ fun TampilData(
 ) {
     val biruMuda = Color(0xFF4FC3F7)
     val abuButton = Color(0xFFB0BEC5)
+    val dividerColor = Color(0xFFB3E5FC)
+
+    val items = listOf(
+        Pair(stringResource(id = R.string.nama_lengkap), "Contoh Nama"),
+        Pair(stringResource(id = R.string.jenis_kelamin), "Lainnya"),
+        Pair(stringResource(id = R.string.alamat), "Yogyakarta")
+    )
 
     Scaffold(
         topBar = {
-            TopAppBar(
+            CenterAlignedTopAppBar(
                 title = {
                     Text(
-                        text = "Tampilan Data",
+                        text = stringResource(id = R.string.tampil),
                         color = Color.White
                     )
                 },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Color(0xFF4FC3F7)
+                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+                    containerColor = biruMuda
                 )
             )
         }
-    ) { padding ->
+    ) { isiRuang ->
         Column(
             modifier = Modifier
-                .padding(padding)
+                .padding(isiRuang)
                 .fillMaxSize(),
             verticalArrangement = Arrangement.SpaceBetween
         ) {
 
-            // AREA DATA
             Column(
-                modifier = Modifier.padding(20.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
+                modifier = Modifier.padding(dimensionResource(id = R.dimen.padding_medium)),
+                verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
-                Text(text = "NAMA LENGKAP")
-                Text(text = "Contoh Nama")
-
-                Text(text = "JENIS KELAMIN")
-                Text(text = "Laki-laki")
-
-                Text(text = "ALAMAT")
-                Text(text = "Yogyakarta")
+                items.forEach { item ->
+                    Column {
+                        Text(
+                            text = item.first.uppercase(),
+                            fontSize = 14.sp,
+                            color = Color.Gray
+                        )
+                        Text(
+                            text = item.second,
+                            fontWeight = FontWeight.SemiBold,
+                            fontFamily = FontFamily.SansSerif,
+                            fontSize = 22.sp,
+                            color = biruMuda
+                        )
+                    }
+                    HorizontalDivider(
+                        thickness = 1.dp,
+                        color = dividerColor,
+                        modifier = Modifier.padding(top = 8.dp)
+                    )
+                }
             }
 
-            // TOMBOL KEMBALI
             Button(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(20.dp),
+                    .padding(25.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = abuButton
+                ),
                 onClick = onBackBtnClick
             ) {
-                Text("Back")
+                Text(
+                    text = stringResource(id = R.string.back),
+                    color = Color.Black
+                )
             }
         }
     }
