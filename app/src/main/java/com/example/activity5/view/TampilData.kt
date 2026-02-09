@@ -12,6 +12,9 @@ import androidx.compose.ui.unit.dp
 fun TampilData(
     onBackBtnClick: () -> Unit
 ) {
+    val biruMuda = Color(0xFF4FC3F7)
+    val abuButton = Color(0xFFB0BEC5)
+
     Scaffold(
         topBar = {
             TopAppBar(
