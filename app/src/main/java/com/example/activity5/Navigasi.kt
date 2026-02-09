@@ -1,66 +1,55 @@
-package com.example.activity5.view
+package com.example.activity5
 
-import androidx.compose.foundation.layout.*
-import androidx.compose.material3.*
+
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import com.example.activity5.view.FormIsian
+import com.example.activity5.view.TampilData
 
-@OptIn(ExperimentalMaterial3Api::class)
+enum class Navigasi{
+    Formulirku,
+    Detail
+}
+
 @Composable
-fun TampilData(
-    onBackBtnClick: () -> Unit
-) {
-    val dividerColor = Color(0xFFB3E5FC)
-    val abuButton = Color(0xFFB0BEC5)
+fun DataApp(
+    navController: NavHostController = rememberNavController()
+){
+    Scaffold { isiRuang->
+        NavHost(
+            navController = navController,
+            startDestination = Navigasi.Formulirku.name,
 
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text("Tampilan Data", color = Color.White) },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Color(0xFF4FC3F7)
-                )
-            )
-        }
-    ) { padding ->
-        Column(
-            modifier = Modifier
-                .padding(padding)
-                .fillMaxSize(),
-            verticalArrangement = Arrangement.SpaceBetween
+            modifier = Modifier.padding(isiRuang)
         ) {
-
-            Column(
-                modifier = Modifier.padding(20.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                Text("NAMA LENGKAP", fontSize = 14.sp, color = Color.Gray)
-                Text("Contoh Nama", fontSize = 22.sp, fontWeight = FontWeight.SemiBold)
-                HorizontalDivider(color = dividerColor)
-
-                Text("JENIS KELAMIN", fontSize = 14.sp, color = Color.Gray)
-                Text("Laki-laki", fontSize = 22.sp, fontWeight = FontWeight.SemiBold)
-                HorizontalDivider(color = dividerColor)
-
-                Text("ALAMAT", fontSize = 14.sp, color = Color.Gray)
-                Text("Yogyakarta", fontSize = 22.sp, fontWeight = FontWeight.SemiBold)
+            composable(route = Navigasi.Formulirku.name){
+                FormIsian(
+                    //pilihanJK = JenisK.map {id -> konteks.resources.getString(id)},
+                    OnSubmitBtnClick = {
+                        navController.navigate(Navigasi.Detail.name)
+                    }
+                )
             }
-
-            Button(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(20.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = abuButton
-                ),
-                onClick = onBackBtnClick
-            ) {
-                Text("Back", color = Color.Black)
+            composable(route = Navigasi.Detail.name){
+                TampilData(
+                    onBackBtnClick = {
+                        cancelAndBackToFormulir(navController)
+                    }
+                )
             }
         }
     }
+}
+
+private fun cancelAndBackToFormulir(
+    navController: NavController
+){
+    navController.popBackStack(Navigasi.Formulirku.name, inclusive = false)
 }
