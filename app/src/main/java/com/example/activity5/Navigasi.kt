@@ -12,6 +12,8 @@ import androidx.compose.ui.unit.dp
 fun TampilData(
     onBackBtnClick: () -> Unit
 ) {
+    val dividerColor = Color(0xFFB3E5FC)
+
     Scaffold(
         topBar = {
             TopAppBar(
@@ -31,15 +33,15 @@ fun TampilData(
 
             Column(
                 modifier = Modifier.padding(20.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+                verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 Text("NAMA LENGKAP")
                 Text("Contoh Nama")
-                HorizontalDivider()
+                HorizontalDivider(color = dividerColor)
 
                 Text("JENIS KELAMIN")
                 Text("Laki-laki")
-                HorizontalDivider()
+                HorizontalDivider(color = dividerColor)
 
                 Text("ALAMAT")
                 Text("Yogyakarta")
