@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -11,7 +12,21 @@ import androidx.compose.ui.unit.dp
 fun TampilData(
     onBackBtnClick: () -> Unit
 ) {
-    Scaffold { padding ->
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text(
+                        text = "Tampilan Data",
+                        color = Color.White
+                    )
+                },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = Color(0xFF4FC3F7)
+                )
+            )
+        }
+    ) { padding ->
         Column(
             modifier = Modifier
                 .padding(padding)
@@ -34,6 +49,15 @@ fun TampilData(
                 Text(text = "Yogyakarta")
             }
 
+            // TOMBOL KEMBALI
+            Button(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(20.dp),
+                onClick = onBackBtnClick
+            ) {
+                Text("Back")
+            }
         }
     }
 }
